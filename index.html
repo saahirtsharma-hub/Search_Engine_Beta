@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google & Bing Search</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .search-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .google-side {
+            background: #fff;
+            border-right: 2px solid #ddd;
+        }
+
+        .bing-side {
+            background: #f8f9fa;
+        }
+
+        .logo {
+            margin-bottom: 30px;
+        }
+
+        .google-logo {
+            font-size: 72px;
+            font-weight: bold;
+        }
+
+        .google-logo .g { color: #4285f4; }
+        .google-logo .o1 { color: #ea4335; }
+        .google-logo .o2 { color: #fbbc04; }
+        .google-logo .g2 { color: #4285f4; }
+        .google-logo .l { color: #34a853; }
+        .google-logo .e { color: #ea4335; }
+
+        .bing-logo {
+            font-size: 60px;
+            font-weight: 600;
+            color: #008373;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bing-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00bfa6 0%, #008373 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .search-form {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 16px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            outline: none;
+            transition: all 0.3s;
+            box-shadow: 0 1px 6px rgba(32,33,36,0.1);
+        }
+
+        .search-box:hover,
+        .search-box:focus {
+            box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+            border-color: rgba(223,225,229,0);
+        }
+
+        .bing-side .search-box {
+            border: 1px solid #e0e0e0;
+            background: white;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .search-button {
+            padding: 10px 24px;
+            font-size: 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .google-button {
+            background: #f8f9fa;
+            color: #3c4043;
+            border: 1px solid #f8f9fa;
+        }
+
+        .google-button:hover {
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+            background: #f8f9fa;
+            border: 1px solid #dadce0;
+        }
+
+        .bing-button {
+            background: #008373;
+            color: white;
+        }
+
+        .bing-button:hover {
+            background: #006d5f;
+        }
+
+        .divider {
+            width: 2px;
+            background: linear-gradient(to bottom, #ddd 0%, #999 50%, #ddd 100%);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .google-side {
+                border-right: none;
+                border-bottom: 2px solid #ddd;
+            }
+
+            .search-side {
+                padding: 20px;
+            }
+
+            .google-logo,
+            .bing-logo {
+                font-size: 48px;
+            }
+
+            .bing-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Google Side -->
+        <div class="search-side google-side">
+            <div class="logo google-logo">
+                <span class="g">G</span><span class="o1">o</span><span class="o2">o</span><span class="g2">g</span><span class="l">l</span><span class="e">e</span>
+            </div>
+            <form class="search-form" onsubmit="searchGoogle(event)">
+                <input 
+                    type="text" 
+                    class="search-box" 
+                    id="google-search"
+                    placeholder="Search Google"
+                    autocomplete="off"
+                >
+                <div class="button-group">
+                    <button type="submit" class="search-button google-button">Google Search</button>
+                    <button type="button" class="search-button google-button" onclick="feelingLucky()">I'm Feeling Lucky</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Bing Side -->
+        <div class="search-side bing-side">
+            <div class="logo bing-logo">
+                <div class="bing-icon">b</div>
+                <span>Bing</span>
+            </div>
+            <form class="search-form" onsubmit="searchBing(event)">
+                <input 
+                    type="text" 
+                    class="search-box" 
+                    id="bing-search"
+                    placeholder="Search Bing"
+                    autocomplete="off"
+                >
+                <div class="button-group">
+                    <button type="submit" class="search-button bing-button">Bing Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function searchGoogle(event) {
+            event.preventDefault();
+            const query = document.getElementById('google-search').value.trim();
+            if (query) {
+                window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, '_blank');
+            }
+        }
+
+        function searchBing(event) {
+            event.preventDefault();
+            const query = document.getElementById('bing-search').value.trim();
+            if (query) {
+                window.open(`https://www.bing.com/search?q=${encodeURIComponent(query)}`, '_blank');
+            }
+        }
+
+        function feelingLucky() {
+            const query = document.getElementById('google-search').value.trim();
+            if (query) {
+                window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}&btnI=1`, '_blank');
+            }
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('google-search').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchGoogle(e);
+            }
+        });
+
+        document.getElementById('bing-search').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchBing(e);
+            }
+        });
+    </script>
+</body>
+</html>
